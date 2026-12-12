@@ -4,9 +4,9 @@ A React drop-zone card that checks a CSV file against a column schema before it 
 
 The user drops or picks one file, then clicks **Upload**. The component reads the file, checks the headers and every row against your schema, and calls `uploadFunc` only if everything passes. A green tick shows a successful upload; a red warning icon and a list of messages show what failed.
 
-![Successful upload of sample.csv, with a green tick and a disabled Upload button](assests/file_upload_component_success.png)
+![Successful upload of sample.csv, with a green tick and a disabled Upload button](https://raw.githubusercontent.com/yahya-cloud/file-validation/main/assests/file_upload_component_success.png)
 
-![Validation errors for sample.csv, with a warning icon and the list of failed checks](assests/file_upload_component_error.png)
+![Validation errors for sample.csv, with a warning icon and the list of failed checks](https://raw.githubusercontent.com/yahya-cloud/file-validation/main/assests/file_upload_component_error.png)
 
 ## Install
 

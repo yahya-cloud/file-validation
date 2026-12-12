@@ -3,6 +3,10 @@
   "private": false,
   "version": "0.1.6",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yahya-cloud/file-validation.git"
+  },
   "author": "Mohd Yahya",
   "description": "File validation component for React",
   "keywords": [
