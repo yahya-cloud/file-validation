@@ -6,8 +6,17 @@ The user drops or picks one file, then clicks **Upload**. The component reads th
 
 ## Install
 
+Install it with your project's package manager:
+
 ```bash
+# npm
+npm install file-validation
+
+# Yarn
 yarn add file-validation
+
+# pnpm
+pnpm add file-validation
 ```
 
 `react` and `react-dom` 19 are peer dependencies, so your app must already have them installed.
