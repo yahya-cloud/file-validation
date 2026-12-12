@@ -1,8 +1,12 @@
 # file-validation
 
-A React drop-zone card that checks a CSV or Excel file against a column schema before it runs your upload code.
+A React drop-zone card that checks a CSV file against a column schema before it runs your upload code. It currently supports CSV files only.
 
 The user drops or picks one file, then clicks **Upload**. The component reads the file, checks the headers and every row against your schema, and calls `uploadFunc` only if everything passes. A green tick shows a successful upload; a red warning icon and a list of messages show what failed.
+
+![Successful upload of sample.csv, with a green tick and a disabled Upload button](assests/file_upload_component_success.png)
+
+![Validation errors for sample.csv, with a warning icon and the list of failed checks](assests/file_upload_component_error.png)
 
 ## Install
 
@@ -120,7 +124,7 @@ If you throw an `Error`, its message is shown in the card. If you throw an array
 
 ## Supported files
 
-The component reads `.csv` and `.xlsx` files. Only the first sheet of an Excel file is checked. Excel cells that contain `;` are split into separate columns.
+The component currently reads `.csv` files only.
 
 ## Local development
 
