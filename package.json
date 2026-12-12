@@ -1,7 +1,7 @@
 {
   "name": "file-validation",
   "private": false,
-  "version": "0.1.5",
+  "version": "0.1.6",
   "license": "MIT",
   "author": "Mohd Yahya",
   "description": "File validation component for React",
@@ -82,7 +82,7 @@
   "main": "dist/main.js",
   "types": "dist/main.d.ts",
   "files": [
-    "dist", 
+    "dist",
     "assests"
   ],
   "sideEffects": [
