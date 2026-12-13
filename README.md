@@ -1,5 +1,5 @@
 # file-validation
-
+ 
 [![CI](https://github.com/yahya-cloud/file-validation/actions/workflows/ci.yml/badge.svg)](https://github.com/yahya-cloud/file-validation/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyahya-cloud%2Ffile-validation%2Fbadges%2Fcoverage.json)](https://github.com/yahya-cloud/file-validation/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/file-validation)](https://www.npmjs.com/package/file-validation)
