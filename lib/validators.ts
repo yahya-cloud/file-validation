@@ -2,7 +2,7 @@ import type { ColumnType } from "./types";
 
 
 function cleanNumberString(val: string): string {
-    return val.replace(/[,\.]/g, '');
+    return val.replace(/[,.]/g, '');
 }
 
 function getDateString_YYYYMMDD(val: ColumnType) {
@@ -10,14 +10,14 @@ function getDateString_YYYYMMDD(val: ColumnType) {
 }
 
 function getDateString_DD_MM_YYYY(val: ColumnType) {
-    return String(val).replace(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/, '$3-$2-$1');
+    return String(val).replace(/(\d{1,2})[-/](\d{1,2})[-/](\d{4})/, '$3-$2-$1');
 }
 
 function cleanString(val: string): string {
-    return val.replace(/[,\.]/g, '');
+    return val.replace(/[,.]/g, '');
 }
 
-function isNotEmpty(value: any): boolean {
+function isNotEmpty(value: unknown): boolean {
     if (value === null || value === undefined) {
         return false;
     }

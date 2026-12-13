@@ -1,5 +1,5 @@
 import { formatParsedData, getParsedData } from "./parse";
-import type { ColumnType, FileSchema, FileSchemaItem, RowType } from "./types";
+import type { ColumnType, FileSchema, FileSchemaItem, ParsedFileData, RowType } from "./types";
 import { isValidDate, isValidNumber, isValidString } from "./validators";
 
 function valueMatchesType(type: FileSchemaItem["type"], value: ColumnType): boolean {
@@ -13,7 +13,7 @@ function valueMatchesType(type: FileSchemaItem["type"], value: ColumnType): bool
     }
 }
 
-function validateFile(file: File, FileSchemas: FileSchema): Promise<any> {
+function validateFile(file: File, FileSchemas: FileSchema): Promise<ParsedFileData> {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
 

@@ -32,6 +32,8 @@
     "dev": "vite",
     "build": "tsc -p ./tsconfig-build.json && vite build",
     "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "preview": "vite preview",
     "commit": "git-cz",
     "prepublishOnly": "npm run build",
@@ -54,6 +56,10 @@
     "@storybook/addon-onboarding": "11.0.5",
     "@storybook/react": "11.0.5",
     "@storybook/react-vite": "11.0.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -69,6 +75,7 @@
     "eslint-plugin-storybook": "^11.0.5",
     "glob": "^15.0.3",
     "globals": "^17.14.0",
+    "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^11.0.5",
@@ -76,7 +83,8 @@
     "typescript-eslint": "^8.73.0",
     "vite": "^8.4.0",
     "vite-plugin-dts": "^5.1.2",
-    "vite-plugin-lib-inject-css": "^2.2.2"
+    "vite-plugin-lib-inject-css": "^2.2.2",
+    "vitest": "^5.1.2"
   },
   "config": {
     "commitizen": {

@@ -1,36 +1,41 @@
 import * as XLSX from 'xlsx';
-import type { ColumnType, FileSchema, ParsedFileData, RowType } from './types';
+import type { FileSchema, ParsedFileData, RowType } from './types';
 
-function getParsedData(dataBuffer: ArrayBuffer, fileType: string | undefined) {
+function getParsedData(
+    dataBuffer: ArrayBuffer,
+    fileType: string | undefined,
+): { headers: string[]; rows: unknown[][] } {
     const workbook = XLSX.read(dataBuffer, {
         dense: true,
         cellDates: true,
+        // Keep CSV cells as typed. Without this, "1/3/2026" is guessed as a Date.
+        raw: true,
     });
 
     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
 
-    const jsonData = XLSX.utils.sheet_to_json<any>(worksheet, {
+    const jsonData = XLSX.utils.sheet_to_json<unknown[]>(worksheet, {
         header: 1,
         defval: '',
     });
 
     if (fileType === 'xlsx') {
-        const headers = parseByCustomDelimiter(jsonData[0], ';');
+        const headers = parseByCustomDelimiter(jsonData[0], ';') as string[];
         const rows = jsonData.slice(1).map((row) => parseByCustomDelimiter(row, ';'));
 
         return { headers, rows };
     }
 
-    return { headers: jsonData[0], rows: jsonData.slice(1) };
+    return { headers: jsonData[0] as string[], rows: jsonData.slice(1) };
 }
 
 
-function parseByCustomDelimiter(row: any[], delimiter: string): any[] {
-    const formatedArray: ColumnType[] = [];
+function parseByCustomDelimiter(row: unknown[], delimiter: string): unknown[] {
+    const formatedArray: unknown[] = [];
 
     row.forEach((cell) => {
         if (String(cell).includes(delimiter)) {
-            cell.split(delimiter).forEach((val: ColumnType) => formatedArray.push(val));
+            String(cell).split(delimiter).forEach((val) => formatedArray.push(val));
         } else {
             formatedArray.push(cell);
         }
@@ -63,11 +68,22 @@ function formatHeaders(headers: string[]): string[] {
     );
 }
 
-function formatRows(headers: string[], rows: any[], _FileSchema: FileSchema): RowType[] {
+function toDateString(date: Date): string {
+    if (isNaN(date.getTime())) return '';
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function formatRows(headers: string[], rows: unknown[][]): RowType[] {
     const updatedRows = rows.map((row) => {
-        const obj: any = {};
+        const obj: RowType = {};
         headers.forEach((header: string, index: number) => {
-            obj[header] = String(row[index]).replace(/[^\x00-\x7F]/g, '');
+            const cell = row[index];
+            obj[header] = cell instanceof Date
+                ? toDateString(cell)
+                // eslint-disable-next-line no-control-regex
+                : String(cell).replace(/[^\x00-\x7F]/g, '');
         });
         return obj;
     });
@@ -78,14 +94,14 @@ function formatRows(headers: string[], rows: any[], _FileSchema: FileSchema): Ro
 function formatParsedData(
     parsedData: {
         headers: string[];
-        rows: any[];
+        rows: unknown[][];
     },
     FileSchema: FileSchema
 ): ParsedFileData {
     let formatedHeaders = formatHeaders(parsedData.headers);
     // Resolve any aliased column names to their canonical schema keys
     formatedHeaders = resolveAliasedHeaders(formatedHeaders, FileSchema);
-    const formatedRows = formatRows(formatedHeaders, parsedData.rows, FileSchema);
+    const formatedRows = formatRows(formatedHeaders, parsedData.rows);
 
     return { headers: formatedHeaders, rows: formatedRows };
 }

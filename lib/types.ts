@@ -1,8 +1,6 @@
-import type { ValidationRule } from "./enum";
-
 type FileInfo = {
     category: string;
-    data: any;
+    data: unknown;
 };
 
 type ColumnType = string | number | Date;
