@@ -22,6 +22,13 @@ export default defineConfig({
     setupFiles: ['lib/test/setup.ts'],
     include: ['lib/**/*.test.{ts,tsx}'],
     css: false,
+    coverage: {
+      provider: 'v8',
+      include: ['lib/**/*.{ts,tsx}'],
+      exclude: ['lib/**/*.test.{ts,tsx}', 'lib/test/**', 'lib/**/*.d.ts', 'lib/main.ts'],
+      reporter: ['text', 'text-summary', 'html', 'lcov', 'json-summary'],
+      reportsDirectory: 'coverage'
+    },
   },
   build: {
     lib: {
