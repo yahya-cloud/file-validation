@@ -1,5 +1,5 @@
 # file-validation
-
+ 
 A React drop-zone card that checks a CSV file against a column schema before it runs your upload code. It currently supports CSV files only.
 
 The user drops or picks one file, then clicks **Upload**. The component reads the file, checks the headers and every row against your schema, and calls `uploadFunc` only if everything passes. A green tick shows a successful upload; a red warning icon and a list of messages show what failed.
