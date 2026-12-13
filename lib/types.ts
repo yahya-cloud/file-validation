@@ -21,8 +21,6 @@ interface FileSchemaItem {
     required: boolean;
     /** Accepted column name aliases (UPPER-CASED). If omitted, only `name` is accepted. */
     aliases?: string[];
-    /** Checks to run for this column. Each entry is a key from `validationEnum`. */
-    valdfunc: ValidationRule[];
 }
 
 /**

@@ -1,7 +1,4 @@
 const validationEnum = {
-    isValidNumber: "isValidNumber",
-    isValidDate: "isValidDate",
-    isValidString: "isValidString",
     isNotEmpty: "isNotEmpty",
 } as const;
 

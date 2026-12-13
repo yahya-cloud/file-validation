@@ -64,7 +64,7 @@ export default function FileDrop({ btnColor = "#555ab9", FileSchema, uploadFunc 
             await validateFile(file, FileSchema);
         } catch (err) {
             setUploaded(false);
-            setErrors(Array.isArray(err) ? err : ["Could not upload the file"]);
+            setErrors(Array.isArray(err) ? err : [err instanceof Error ? err.message : "Could not upload the file"]);
             return;
         }
 

@@ -1,6 +1,17 @@
 import { formatParsedData, getParsedData } from "./parse";
-import type { FileSchema, RowType } from "./types";
-import { runValidationRules } from "./validators";
+import type { ColumnType, FileSchema, FileSchemaItem, RowType } from "./types";
+import { isValidDate, isValidNumber, isValidString } from "./validators";
+
+function valueMatchesType(type: FileSchemaItem["type"], value: ColumnType): boolean {
+    switch (type) {
+        case "number":
+            return isValidNumber(value);
+        case "date":
+            return isValidDate(value);
+        case "string":
+            return isValidString(value);
+    }
+}
 
 function validateFile(file: File, FileSchemas: FileSchema): Promise<any> {
     return new Promise((resolve, reject) => {
@@ -63,9 +74,9 @@ function validateRows(rows: RowType[], FileSchema: FileSchema): string[] {
     rows.forEach((row, rowIdx) => {
         for (const [key, value] of Object.entries(row)) {
             const column = FileSchema[key] ?? Object.values(FileSchema).find((item) => item.name === key);
-            if (!column || column.valdfunc.length === 0) continue;
+            if (!column) continue;
 
-            const passed = runValidationRules(column.valdfunc, value);
+            const passed = valueMatchesType(column.type, value);
             if (!passed) {
                 // +2 because the first row is the header and indexes start at 0
                 errors.push(`Row ${rowIdx + 2} have invalid value: "${String(value).slice(0, 10)}" at column: "${key}"`);

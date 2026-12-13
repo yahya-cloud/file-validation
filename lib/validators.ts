@@ -1,4 +1,3 @@
-import validationEnum, { type ValidationRule } from "./enum";
 import type { ColumnType } from "./types";
 
 
@@ -47,31 +46,57 @@ function isValidString(val: ColumnType): boolean {
     return isNotEmpty(val);
 }
 
-const validationFunctions: Record<ValidationRule, (val: ColumnType) => boolean> = {
-    [validationEnum.isValidNumber]: isValidNumber,
-    [validationEnum.isValidDate]: (val) => isNotEmpty(val) && isValidDate(val),
-    [validationEnum.isValidString]: isValidString,
-    [validationEnum.isNotEmpty]: isNotEmpty,
-};
+function isCalendarDate(year: number, month: number, day: number): boolean {
+    if (month < 1 || month > 12 || day < 1 || day > 31) return false;
 
-function runValidationRules(rules: ValidationRule[], value: ColumnType): boolean {
-    return rules.every((rule) => validationFunctions[rule](value));
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
 }
 
 function isValidDate(val: ColumnType): boolean {
-    let date = new Date(val);
-
-    // If date is in format YYYYMMDD
-    if (isNaN(date.getDate())) {
-        date = new Date(getDateString_YYYYMMDD(val));
-
-        // If date is in format DD/MM/YYYY
-        if (isNaN(date.getDate())) {
-            date = new Date(getDateString_DD_MM_YYYY(val));
-        }
+    if (val instanceof Date) {
+        return !isNaN(val.getTime());
     }
 
-    return !isNaN(date.getDate());
+    const text = String(val).trim();
+    if (!text) return false;
+
+    const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+    if (iso) {
+        return isCalendarDate(Number(iso[1]), Number(iso[2]), Number(iso[3]));
+    }
+
+    const compact = /^(\d{4})(\d{2})(\d{2})$/.exec(text);
+    if (compact) {
+        return isCalendarDate(Number(compact[1]), Number(compact[2]), Number(compact[3]));
+    }
+
+    const separated = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(text);
+    if (!separated) return false;
+
+    const first = Number(separated[1]);
+    const second = Number(separated[2]);
+    const year = Number(separated[3]);
+
+    return isCalendarDate(year, second, first) || isCalendarDate(year, first, second);
+}
+
+function runValidationRules(value: ColumnType): boolean {
+    let passed = true;
+
+    switch (typeof value) {
+        case 'string':
+            passed = passed && isValidString(value);
+            break;
+        case 'number':
+            passed = passed && isValidNumber(value);
+            break;
+        case "object":
+            passed = passed && isValidDate(value);
+            break;  
+    }
+
+    return passed;
 }
 
 function buildValidationFunction(

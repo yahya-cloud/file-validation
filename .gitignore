@@ -26,3 +26,6 @@ dist-ssr
 *storybook.log
 public
 testdata
+
+# Emitted beside the TypeScript sources. Vite loads these instead of the .ts files.
+lib/**/*.js

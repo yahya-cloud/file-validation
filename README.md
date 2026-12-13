@@ -30,33 +30,29 @@ The component's styles load automatically when you import it. You don't need to 
 ## Usage
 
 ```tsx
-import { FileDrop, validationEnum, type FileSchema } from "file-validation";
+import { FileDrop, type FileSchema } from "file-validation";
 
 const schema: FileSchema = {
   NAME: {
     name: "NAME",
     type: "string",
     required: true,
-    valdfunc: [validationEnum.isNotEmpty, validationEnum.isValidString],
   },
   QUANTITY: {
     name: "QUANTITY",
     type: "number",
     required: true,
-    valdfunc: [validationEnum.isNotEmpty, validationEnum.isValidNumber],
   },
   PRICE: {
     name: "PRICE",
     type: "number",
     required: true,
-    valdfunc: [validationEnum.isNotEmpty, validationEnum.isValidNumber],
   },
   ORDERED_ON: {
     name: "ORDERED_ON",
     type: "date",
     required: true,
     aliases: ["ORDER_DATE", "DATE"],
-    valdfunc: [validationEnum.isNotEmpty, validationEnum.isValidDate],
   },
 };
 
@@ -74,7 +70,7 @@ export function OrdersUpload() {
 
 | Prop | Type | Required | Description |
 |---|---|---|---|
-| `FileSchema` | `FileSchema` | Yes | The columns the file must contain and the checks for each one. |
+| `FileSchema` | `FileSchema` | Yes | The columns the file must contain, and the type of each one. |
 | `uploadFunc` | `() => void \| Promise<void \| Response>` | Yes | Runs after the file passes validation. |
 | `btnColor` | `string` | No | Background color of the **Upload** button. Defaults to `#555ab9`. |
 
@@ -87,10 +83,11 @@ The `FileSchema` prop name is capitalized. Pass it as `FileSchema={...}`, not `f
 | Field | Type | Description |
 |---|---|---|
 | `name` | `string` | Column name, in uppercase. Use the same value as the object key. |
-| `type` | `"string" \| "number" \| "date"` | The kind of data in the column. |
+| `type` | `"string" \| "number" \| "date"` | Which check to run on every value in the column. |
 | `required` | `boolean` | If `true`, the file must contain this column (or one of its aliases). |
 | `aliases` | `string[]` (optional) | Other header names to accept for this column, in uppercase. |
-| `valdfunc` | `ValidationRule[]` | Checks to run on every value in this column. |
+
+You do not pass validation functions. `type` is the check.
 
 ### Header matching
 
@@ -98,16 +95,13 @@ Before checking, the component turns each header in the file into an uppercase k
 
 Write schema names and aliases in that uppercase form.
 
-### Validation rules
+### Column checks
 
-Add rules from `validationEnum` to a column's `valdfunc` array. Every rule in the array must pass for a value to be valid. A column with an empty array is not checked.
-
-| Rule | Passes when the value is |
+| `type` | Passes when the value is |
 |---|---|
-| `validationEnum.isNotEmpty` | not empty |
-| `validationEnum.isValidString` | not empty |
-| `validationEnum.isValidNumber` | not empty and a number. Commas and dots are ignored, so `1,000` passes. |
-| `validationEnum.isValidDate` | not empty and a date, such as `2026-01-03`, `20260103`, or `03/01/2026` |
+| `"string"` | not empty |
+| `"number"` | not empty and a number. Commas and dots are ignored, so `1,000` and `1.25` pass. |
+| `"date"` | not empty and a date, such as `2026-01-03`, `20260103`, `03/01/2026`, or `1/17/2026` |
 
 ## Upload and errors
 
